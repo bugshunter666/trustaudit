@@ -70,16 +70,16 @@ An unexpected root is the finding, printed first, not a footnote.
 ## Install
 
 ```
-pipx install trustaudit
+pipx install git+https://github.com/bugshunter666/trustaudit
 ```
 
 or:
 
 ```
-python3 -m pip install --user trustaudit
+python3 -m pip install --user git+https://github.com/bugshunter666/trustaudit
 ```
 
-Python 3.8 or newer. No dependencies outside the standard library.
+No dependencies outside the standard library. Written for Python 3.8 or newer; run here on 3.10.
 
 ## Use it
 
