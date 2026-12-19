@@ -9,6 +9,13 @@ pipx install git+https://github.com/bugshunter666/trustaudit
 
 A PyPI package is coming; until then install from the repository.
 
+Leave it running, which is how you find out that something installed a root on your machine:
+
+```
+trustaudit save baseline.json     # once
+trustaudit diff baseline.json     # daily; exits 1 when a root appears or disappears
+```
+
 ```
 $ trustaudit
 trustaudit 0.1.0
