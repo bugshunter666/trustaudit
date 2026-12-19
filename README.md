@@ -7,7 +7,7 @@ ones do not belong.
 pipx install git+https://github.com/bugshunter666/trustaudit
 ```
 
-A PyPI package is coming; until then install from the repository.
+There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours.
 
 Leave it running, which is how you find out that something installed a root on your machine:
 
