@@ -7,24 +7,16 @@ ones do not belong.
 pipx install git+https://github.com/bugshunter666/trustaudit
 ```
 
-There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours.
-
-Leave it running, which is how you find out that something installed a root on your machine:
-
-```
-trustaudit save baseline.json     # once
-trustaudit diff baseline.json     # daily; exits 1 when a root appears or disappears
-```
+There is no PyPI package. The repository and its release are the only source; the name is
+unclaimed on PyPI, not ours.
 
 ```
-$ trustaudit
 trustaudit 0.1.0
   3 stores, 225 roots
 
 FINDINGS
   - A Java trust store exists but was not read
-    /usr/lib/jvm/java-11-openjdk/lib/security/cacerts is a JKS/PKCS12 key store. This version
-    does not parse it, so any root trusted only by Java is invisible here.
+    /usr/lib/jvm/java-1.11.0-openjdk-amd64/lib/security/cacerts is a JKS/PKCS12 key store. This version does not parse it, so any root trusted only by Java is invisible here.
 
 STORES
   system  /etc/ssl/certs/ca-certificates.crt  112 roots
@@ -33,7 +25,7 @@ STORES
   python  /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem  113 roots
           112 also present in the system sources, 1 only in this store
           certifi 2026.11.20, used by Python's requests and urllib3
-  java    /usr/lib/jvm/java-11-openjdk/lib/security/cacerts  not read
+  java    /usr/lib/jvm/java-1.11.0-openjdk-amd64/lib/security/cacerts  not read
           Java cacerts key store (not read by this version)
 
 WHO USES WHICH
@@ -41,11 +33,14 @@ WHO USES WHICH
       -> /etc/ssl/certs/ca-certificates.crt
   Python's requests, urllib3 and pip (they ship certifi)
       -> /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem
-  java
-      -> /usr/lib/jvm/java-11-openjdk/lib/security/cacerts
+  Java and keytool (key store not read by this version)
+      -> /usr/lib/jvm/java-1.11.0-openjdk-amd64/lib/security/cacerts
   node (default build)
       -> its own built-in root list, not a file on disk; NODE_EXTRA_CA_CERTS appends to it
 ```
+
+_Captured from `trustaudit` on a Linux machine with the Debian bundle, certifi and a Java key store present._
+
 
 ## Why this exists
 
@@ -79,7 +74,8 @@ or:
 python3 -m pip install --user git+https://github.com/bugshunter666/trustaudit
 ```
 
-No dependencies outside the standard library. Written for Python 3.8 or newer; run here on 3.10.
+No dependencies outside the standard library. Written for Python 3.8 or newer; run here on
+3.10.
 
 ## Use it
 
