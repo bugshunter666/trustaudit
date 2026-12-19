@@ -96,6 +96,9 @@ trustaudit diff /var/lib/trustaudit/baseline.json     # daily
 `--json` on any command prints machine readable output. Exit codes: `0` nothing to report,
 `1` a finding or a difference, `3` usage error or no store found.
 
+Code 2 is not used by this tool. A usage error exits 3, because the parser's default of 2
+would otherwise be indistinguishable from a real result.
+
 ## What it reads
 
 | Platform | Store | Read |

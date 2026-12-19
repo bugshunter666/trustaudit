@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trustaudit"
-version = "0.1.0"
+version = "0.2.0"
 description = "See which root certificates this machine trusts, and where each one came from"
 readme = "README.md"
 requires-python = ">=3.8"

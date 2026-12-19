@@ -17,6 +17,15 @@ EXIT_FINDINGS = 1
 EXIT_USAGE = 3
 
 
+class Parser(argparse.ArgumentParser):
+    """Usage errors exit 3, not argparse's default 2, so each code means one thing."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        print(f"{self.prog}: {message}", file=sys.stderr)
+        raise SystemExit(EXIT_USAGE)
+
+
 def _cert_line(store: Store, cert: Certificate, origin: Optional[Origin]) -> str:
     bits = [store.kind, cert.label]
     if cert.subject_o:
@@ -165,7 +174,7 @@ def diff_snapshot(stores: List[Store], previous: dict) -> dict:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    p = argparse.ArgumentParser(
+    p = Parser(
         prog="trustaudit",
         description="Show which root certificates this machine trusts, which store "
                     "they come from, and which ones do not belong.",
