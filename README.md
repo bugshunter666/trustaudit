@@ -4,8 +4,10 @@ See which root certificates this machine trusts, which store each one came from,
 ones do not belong.
 
 ```
-pipx install trustaudit
+pipx install git+https://github.com/bugshunter666/trustaudit
 ```
+
+A PyPI package is coming; until then install from the repository.
 
 ```
 $ trustaudit
