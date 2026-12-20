@@ -130,7 +130,7 @@ would otherwise be indistinguishable from a real result.
 ## Development
 
 ```
-git clone https://github.com/ahmedayman/trustaudit
+git clone https://github.com/bugshunter666/trustaudit
 cd trustaudit
 python3 -m unittest discover -s tests
 ```
