@@ -13,7 +13,7 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-trustaudit 0.1.0
+trustaudit 0.2.0
   3 stores, 225 roots
 
 FINDINGS
@@ -24,7 +24,7 @@ STORES
   system  /etc/ssl/certs/ca-certificates.crt  112 roots
           112 from the distribution, 0 added locally, 0 with no source file
           Debian/Ubuntu bundle, written by update-ca-certificates
-  python  /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem  113 roots
+  python  /tmp/venv/lib/python3.10/site-packages/certifi/cacert.pem  113 roots
           112 also present in the system sources, 1 only in this store
           certifi 2026.11.20, used by Python's requests and urllib3
   java    /usr/lib/jvm/java-1.11.0-openjdk-amd64/lib/security/cacerts  not read
@@ -34,7 +34,7 @@ WHO USES WHICH
   curl, wget, git (OpenSSL build), Python without certifi
       -> /etc/ssl/certs/ca-certificates.crt
   Python's requests, urllib3 and pip (they ship certifi)
-      -> /usr/local/lib/python3.10/dist-packages/certifi/cacert.pem
+      -> /tmp/venv/lib/python3.10/site-packages/certifi/cacert.pem
   Java and keytool (key store not read by this version)
       -> /usr/lib/jvm/java-1.11.0-openjdk-amd64/lib/security/cacerts
   node (default build)
