@@ -1,5 +1,7 @@
 # trustaudit
 
+[![test](https://github.com/bugshunter666/trustaudit/actions/workflows/test.yml/badge.svg)](https://github.com/bugshunter666/trustaudit/actions/workflows/test.yml)
+
 See which root certificates this machine trusts, which store each one came from, and which
 ones do not belong.
 
